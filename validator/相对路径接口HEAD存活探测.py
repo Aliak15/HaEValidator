@@ -35,7 +35,7 @@ def main():
     for item in items:
         index = item.get("index", 0)
         url = item.get("data", {}).get("url", "")
-        uri = re.match(r'(https?://[\w\-\.]+/[^\?\.]+/)', url)[1]
+        uri = re.match(r'(https?://[\w\-\.:]+/[^\?\.]+/)', url)[1]
         match = item.get("data", {}).get("match", "")
         
         tags = validate("", uri+match)
